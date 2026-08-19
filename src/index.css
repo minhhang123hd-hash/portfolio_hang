@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* --- Color tokens: navy + white/cream base, beige & sunflower accents --- */
+  --color-navy-900: #0F2A4A;
+  --color-navy-800: #163A63;
+  --color-navy-700: #1E4976;
+  --color-navy-500: #3C6E9C;
+  --color-navy-300: #8FB4D6;
+  --color-navy-100: #E4EEF7;
+
+  --color-cream: #FBF8F1;
+  --color-cream-dim: #F3EEE1;
+  --color-sand: #E9D6AF;
+  --color-sand-dark: #D8B879;
+  --color-sun: #F2B441;
+  --color-sun-dark: #DB9A1F;
+
+  --color-ink: #16233A;
+  --color-ink-soft: #4A5A73;
+
+  /* --- Type tokens --- */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-script: 'Caveat', cursive;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* --- Radius / shadow tokens --- */
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 20px 60px -25px rgba(15, 42, 74, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-navy-900);
+}
+
+/* custom scrollbar, subtle */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-navy-300); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-script { font-family: var(--font-script); }
+
+.paper-texture {
+  background-image: radial-gradient(circle at 1px 1px, rgba(15,42,74,0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.text-outline-navy {
+  -webkit-text-stroke: 1.5px var(--color-navy-700);
+  color: transparent;
+}
